@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Life Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light">
+
+    <!-- ===== GREETING SECTION ===== -->
+    <div class="card greeting-card">
+        <div class="greeting-header">
+            <div class="greeting-left">
+                <div id="greeting" class="greeting">Good Afternoon 👋</div>
+                <div class="name-row">
+                    <h1 id="greeting-name" class="greeting-name">Hello, Yugi Saeful! 👋</h1>
+                    <button id="btn-edit-name" class="btn-icon" title="Edit name">✏️</button>
+                </div>
+                <div id="date" class="date">Friday, July 3, 2026</div>
+            </div>
+            <div class="greeting-right">
+                <div id="clock" class="clock">14:52:40</div>
+                <button id="btn-theme" class="btn-theme" title="Toggle theme">🌙</button>
+            </div>
+        </div>
+
+        <!-- Challenge: Custom name in greeting -->
+        <div id="name-form" class="name-form hidden">
+            <input type="text" id="input-name" class="input-name" placeholder="Enter your name..." maxlength="30">
+            <button id="btn-save-name" class="btn-save">Save</button>
+            <button id="btn-cancel-name" class="btn-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ===== MIDDLE ROW: Focus Timer + To-Do List ===== -->
+    <div class="middle-row">
+
+        <!-- Focus Timer -->
+        <div class="card timer-card">
+            <h2 class="card-title">⏱️ Focus Timer</h2>
+
+            <!-- Challenge: Change Pomodoro time -->
+            <div class="pomodoro-settings">
+                <label for="pomodoro-minutes">Set Minutes:</label>
+                <input type="number" id="pomodoro-minutes" class="input-pomodoro" min="1" max="120" value="25">
+                <button id="btn-set-duration" class="btn-set">Apply</button>
+            </div>
+
+            <div id="timer-display" class="timer-display">25:00</div>
+
+            <div class="timer-buttons">
+                <button id="btn-start" class="btn btn-start">▶ Start</button>
+                <button id="btn-stop" class="btn btn-stop">⏸ Stop</button>
+                <button id="btn-reset" class="btn btn-reset">↻ Reset</button>
+            </div>
+            <div id="timer-status" class="timer-status">Ready to focus!</div>
+        </div>
+
+        <!-- To-Do List -->
+        <div class="card todo-card">
+            <h2 class="card-title">✅ To-Do List</h2>
+
+            <div class="todo-input-row">
+                <input type="text" id="input-task" class="input-task" placeholder="Add a new task...">
+                <button id="btn-add-task" class="btn btn-add">Add</button>
+            </div>
+
+            <!-- Challenge: Sort tasks -->
+            <div class="sort-row">
+                <label for="sort-tasks">Sort by:</label>
+                <select id="sort-tasks" class="sort-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="alphabetical">Alphabetical</option>
+                    <option value="completed">Completed First</option>
+                    <option value="pending">Pending First</option>
+                </select>
+            </div>
+
+            <ul id="task-list" class="task-list"></ul>
+        </div>
+
+    </div>
+
+    <!-- ===== QUICK LINKS ===== -->
+    <div class="card links-card">
+        <h2 class="card-title">🔗 Quick Links</h2>
+
+        <div class="links-input-row">
+            <input type="text" id="input-link-name" class="input-link" placeholder="Link name (e.g. YouTube)">
+            <input type="url" id="input-link-url" class="input-link" placeholder="URL (e.g. https://youtube.com)">
+            <button id="btn-add-link" class="btn btn-add">Add Link</button>
+        </div>
+
+        <div id="links-empty" class="empty-state">No links yet. Add your favorite sites!</div>
+        <div id="links-container" class="links-container"></div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h3>✏️ Edit Task</h3>
+            <input type="text" id="edit-task-input" class="input-task" placeholder="Edit task...">
+            <div class="modal-buttons">
+                <button id="btn-save-edit" class="btn btn-add">Save</button>
+                <button id="btn-cancel-edit" class="btn btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
